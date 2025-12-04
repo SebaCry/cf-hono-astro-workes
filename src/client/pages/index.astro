@@ -1,8 +1,10 @@
 ---
 // import Welcome from '../components/Welcome.astro';
-import Hello from "../components/Hello.astro";
-import { Hi } from "../components/Hi";
+import Hero from "../components/Hero.astro";
 import Layout from "../layouts/Layout.astro";
+import { Signup } from "../components/Signup"
+import Card from "../components/Card.astro"
+import { ServerStatus } from "../components/ServerStatus";
 
 // Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
 // Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
@@ -10,6 +12,27 @@ import Layout from "../layouts/Layout.astro";
 
 <Layout>
   <!-- <Welcome /> -->
-  <Hello />
+  <Hero />
+  <div class="flex justify-center p-4">
+	<Signup/>
+  </div>
+  
+  <div class="space-y-6 p-4 md:flex md:gap-4 md:space-y-0 md:justify-center">
+	<Card 
+		title="Get interview ready" 
+		description="Need to brush up on your skills before the big day. Practice with our comprehensive interview questions and tips."
+	/>
+	<Card 
+		title="Review AI Slop Faster" 
+		description="Spending too much time reviewing AI-generated content? Our tool helps you identify and correct errors quickly."
+	/>
+	<Card 
+		title="Code Faster" 
+		description="Build muscle memory and improve your coding speed with our targeted exercises."
+	/>
+  </div>
 
+  <ServerStatus client:load/>
+
+  
 </Layout>
